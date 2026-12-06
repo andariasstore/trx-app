@@ -1,11 +1,18 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import App from "../../app/App";
-import resetCss from "../../styles/reset.css?raw";
-import tokensCss from "../../styles/tokens.css?raw";
-import globalCss from "../../styles/global.css?raw";
-import appShellCss from "../../styles/app-shell.css?raw";
-import standaloneCss from "../../styles/standalone-layout.css?raw";
+
+function readSource(path: string) {
+  return readFileSync(resolve(process.cwd(), path), "utf8");
+}
+
+const resetCss = readSource("src/styles/reset.css");
+const tokensCss = readSource("src/styles/tokens.css");
+const globalCss = readSource("src/styles/global.css");
+const appShellCss = readSource("src/styles/app-shell.css");
+const standaloneCss = readSource("src/styles/standalone-layout.css");
 
 describe("V1.1.1–V1.1.5 foundation regression", () => {
   it("renders the React application entry component", () => {
