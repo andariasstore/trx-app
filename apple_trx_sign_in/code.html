@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple TRX — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#1C1C1E',
+        'on-accent': '#FFFFFF',
+        'rose': '#E1306C',
+        'success': '#248A3D',
+        'on-success': '#0A0A0A',
+        'light-primary': '#0066CC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0055B3',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#6C6C70',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E5EA',
+        'light-on-secondary-container': '#1C1C1E',
+        'light-tertiary': '#248A3D',
+        'light-on-tertiary': '#0A0A0A',
+        'light-tertiary-container': '#D1F2D9',
+        'light-on-tertiary-container': '#0A3D17',
+        'light-error': '#D70015',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFD9DC',
+        'light-on-error-container': '#7A000C',
+        'light-background': '#F2F2F7',
+        'light-on-background': '#1C1C1E',
+        'light-surface': '#F2F2F7',
+        'light-surface-dim': '#E5E5EA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F2F7',
+        'light-surface-container': '#E5E5EA',
+        'light-surface-container-high': '#D1D1D6',
+        'light-surface-container-highest': '#C7C7CC',
+        'light-on-surface': '#1C1C1E',
+        'light-surface-variant': '#E5E5EA',
+        'light-on-surface-variant': '#636366',
+        'light-outline': '#8E8E93',
+        'light-outline-variant': '#D1D1D6',
+        'light-inverse-surface': '#1C1C1E',
+        'light-inverse-on-surface': '#F2F2F7',
+        'light-inverse-primary': '#66B2FF',
+        'dark-primary': '#0A84FF',
+        'dark-on-primary': '#1F1F1F',
+        'dark-primary-container': '#0055B3',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#AEAEB2',
+        'dark-on-secondary': '#1C1C1E',
+        'dark-secondary-container': '#2C2C2E',
+        'dark-on-secondary-container': '#E5E5EA',
+        'dark-tertiary': '#30D158',
+        'dark-on-tertiary': '#003913',
+        'dark-tertiary-container': '#1E6F34',
+        'dark-on-tertiary-container': '#D1F2D9',
+        'dark-error': '#FF453A',
+        'dark-on-error': '#242424',
+        'dark-error-container': '#7A000C',
+        'dark-on-error-container': '#FFD9DC',
+        'dark-background': '#000000',
+        'dark-on-background': '#F2F2F7',
+        'dark-surface': '#1C1C1E',
+        'dark-surface-dim': '#1C1C1E',
+        'dark-surface-bright': '#3A3A3C',
+        'dark-surface-container-lowest': '#1C1C1E',
+        'dark-surface-container-low': '#2C2C2E',
+        'dark-surface-container': '#3A3A3C',
+        'dark-surface-container-high': '#48484A',
+        'dark-surface-container-highest': '#636366',
+        'dark-on-surface': '#F2F2F7',
+        'dark-surface-variant': '#2C2C2E',
+        'dark-on-surface-variant': '#AEAEB2',
+        'dark-outline': '#8E8E93',
+        'dark-outline-variant': '#38383A',
+        'dark-inverse-surface': '#F2F2F7',
+        'dark-inverse-on-surface': '#1C1C1E',
+        'dark-inverse-primary': '#0066CC',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '41px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '-0.05px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'banner': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'banner': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'banner': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col justify-between px-page-margin py-10 bg-light-background text-light-on-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="flex flex-col gap-gutter-sm pt-4">
+      <div class="w-12 h-12 rounded-md bg-light-surface-container-lowest p-1.5 flex items-center justify-center shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+        <img src="data:image/png;base64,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" alt="Apple TRX logo" class="w-full h-full object-contain">
+      </div>
+      <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+        Sign in to Apple TRX
+      </h1>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Access your saved bag, pickup passes, and trade-in credit at The Exchange TRX.
+      </p>
+    </header>
+
+    <!-- Auth Form Card -->
+    <main class="flex flex-col gap-gutter-lg my-auto py-gutter-xl">
+      <form class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-lowest shadow-[0_2px_8px_rgba(0,0,0,0.08)]" onsubmit="event.preventDefault();">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="auth-email" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Apple ID or Email</label>
+          <input id="auth-email" type="email" value="aiman.hakim@icloud.com" placeholder="name@icloud.com" class="h-12 px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <label for="auth-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</label>
+            <a href="#forgot" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+          </div>
+          <div class="relative flex items-center">
+            <input id="auth-password" type="password" value="••••••••••••" placeholder="Enter password" class="w-full h-12 pl-gutter-md pr-12 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+            <button id="toggle-pw" type="button" aria-label="Show password" class="absolute right-1 inline-flex items-center justify-center w-11 h-11 rounded-full text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="../home/Home.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In</span>
+        </a>
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex-1 h-px bg-light-outline-variant"></div>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">or</span>
+        <div class="flex-1 h-px bg-light-outline-variant"></div>
+      </div>
+
+      <!-- Alternative Sign-In -->
+      <a href="../home/Home.html" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-5 py-3 rounded-full bg-accent text-on-accent hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-opacity duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">passkey</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Continue with Passkey</span>
+      </a>
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex items-center justify-center gap-gutter-xs pb-2">
+      <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">New to Apple TRX?</span>
+      <a href="../home/Home.html" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Browse as Guest</a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('toggle-pw');
+      const input = document.getElementById('auth-password');
+      if (!btn || !input) return;
+      btn.addEventListener('click', () => {
+        const isPw = input.type === 'password';
+        input.type = isPw ? 'text' : 'password';
+        btn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+        btn.querySelector('span').textContent = isPw ? 'visibility_off' : 'visibility';
+      });
+    })();
+  </script>
+
+
+</body></html>
