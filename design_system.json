@@ -3,7 +3,6 @@
     "name": "TRX App Design System",
     "file": "design_system.json",
     "version": "1.1.0",
-    "repository": "alfazarqom/trx-app",
     "branch": "main",
     "source_of_truth": "Audited against the existing index.html. This document records the observed application structure and separates implemented behavior from planned or unverified capabilities.",
     "status": "audited-baseline",
