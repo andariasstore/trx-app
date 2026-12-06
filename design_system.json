@@ -3,10 +3,7 @@
     "name": "TRX App Design System",
     "file": "design_system.json",
     "version": "1.1.0",
-    "branch": "main",
-    "source_of_truth": "Audited against the existing index.html. This document records the observed application structure and separates implemented behavior from planned or unverified capabilities.",
-    "status": "audited-baseline",
-    "updated_scope": "design_system.json only"
+    "status": "audited-baseline"
   },
   "app": {
     "name": "Apple The Exchange TRX",
@@ -131,14 +128,14 @@
           "label": "Shop",
           "icon": "storefront",
           "purpose": "Product catalogue and discovery",
-          "status": "navigation item present; destination page not found in repository audit"
+          "status": "navigation item present; dedicated screen not specified"
         },
         {
           "id": "live_chat",
           "label": "Live Chat",
           "icon": "chat",
           "purpose": "Customer assistance and sales support",
-          "status": "navigation item present; destination page not found in repository audit"
+          "status": "navigation item present; dedicated screen not specified"
         }
       ],
       "active_color": "primary",
@@ -212,11 +209,11 @@
     },
     "shop": {
       "status": "planned_or_unverified",
-      "note": "Shop navigation item exists, but a dedicated Shop screen was not found in the audited repository tree."
+      "note": "A dedicated Shop screen is not included in the current application specification."
     },
     "live_chat": {
       "status": "planned_or_unverified",
-      "note": "Live Chat navigation item exists, but a dedicated Live Chat screen was not found in the audited repository tree."
+      "note": "A dedicated Live Chat screen is not included in the current application specification."
     },
     "product_detail": {
       "status": "planned_or_unverified",
