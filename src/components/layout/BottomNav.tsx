@@ -1,9 +1,4 @@
-type NavigationItem = {
-  label: string;
-  href: string;
-  icon: React.ReactNode;
-  current?: boolean;
-};
+import { NavLink } from "react-router-dom";
 
 function HomeIcon() {
   return (
@@ -33,26 +28,37 @@ function LiveChatIcon() {
   );
 }
 
-const navigationItems: NavigationItem[] = [
-  { label: "Home", href: "#home", icon: <HomeIcon />, current: true },
-  { label: "Catalog", href: "#catalog", icon: <CatalogIcon /> },
-  { label: "Livechat", href: "#livechat", icon: <LiveChatIcon /> },
-];
-
 export default function BottomNav() {
   return (
     <nav className="app-bottom-nav" aria-label="Main navigation">
-      {navigationItems.map((item) => (
-        <a
-          className={item.current ? "app-bottom-nav__item is-active" : "app-bottom-nav__item"}
-          href={item.href}
-          aria-current={item.current ? "page" : undefined}
-          key={item.label}
-        >
-          {item.icon}
-          <span>{item.label}</span>
-        </a>
-      ))}
+      <NavLink
+        className={({ isActive }) =>
+          isActive ? "app-bottom-nav__item is-active" : "app-bottom-nav__item"
+        }
+        to="/"
+        end
+      >
+        <HomeIcon />
+        <span>Home</span>
+      </NavLink>
+      <NavLink
+        className={({ isActive }) =>
+          isActive ? "app-bottom-nav__item is-active" : "app-bottom-nav__item"
+        }
+        to="/catalog"
+      >
+        <CatalogIcon />
+        <span>Catalog</span>
+      </NavLink>
+      <NavLink
+        className={({ isActive }) =>
+          isActive ? "app-bottom-nav__item is-active" : "app-bottom-nav__item"
+        }
+        to="/livechat"
+      >
+        <LiveChatIcon />
+        <span>Livechat</span>
+      </NavLink>
     </nav>
   );
 }

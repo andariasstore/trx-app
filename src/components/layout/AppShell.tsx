@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Outlet } from "react-router-dom";
 import BottomNav from "./BottomNav";
 import Header from "./Header";
 
@@ -10,7 +11,7 @@ export default function AppShell({ children }: AppShellProps) {
   return (
     <div className="app-layout">
       <Header />
-      <main className="app-content">{children}</main>
+      <main className="app-content">{children ?? <Outlet />}</main>
       <BottomNav />
     </div>
   );

@@ -1,14 +1,16 @@
+import { Link } from "react-router-dom";
+
 type HeaderActionProps = {
   label: string;
-  href: string;
+  to: string;
   children: React.ReactNode;
 };
 
-function HeaderAction({ label, href, children }: HeaderActionProps) {
+function HeaderAction({ label, to, children }: HeaderActionProps) {
   return (
-    <a className="app-header__action" href={href} aria-label={label}>
+    <Link className="app-header__action" to={to} aria-label={label}>
       {children}
-    </a>
+    </Link>
   );
 }
 
@@ -34,15 +36,15 @@ function ProfileIcon() {
 export default function Header() {
   return (
     <header className="app-header">
-      <a className="app-header__brand" href="#home">
+      <Link className="app-header__brand" to="/">
         My App
-      </a>
+      </Link>
 
       <nav className="app-header__actions" aria-label="Account and shopping">
-        <HeaderAction label="Cart" href="#cart">
+        <HeaderAction label="Cart" to="/shopping-bag">
           <CartIcon />
         </HeaderAction>
-        <HeaderAction label="Profile" href="#profile">
+        <HeaderAction label="Profile" to="/profile">
           <ProfileIcon />
         </HeaderAction>
       </nav>
