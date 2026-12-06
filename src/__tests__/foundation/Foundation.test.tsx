@@ -31,7 +31,8 @@ describe("V1.1.1–V1.1.5 foundation regression", () => {
   it("preserves the 100% root height without root min-height", () => {
     expect(globalCss).toMatch(/html,\s*body,\s*#root\s*\{[^}]*height:\s*100%/s);
 
-    const rootRule = globalCss.match(/#root\s*\{([^}]*)\}/s)?.[1] ?? "";
+    const rootRules = [...globalCss.matchAll(/#root\s*\{([^}]*)\}/g)];
+    const rootRule = rootRules[rootRules.length - 1]?.[1] ?? "";
     expect(rootRule).toContain("max-width:");
     expect(rootRule).not.toContain("min-height");
     expect(globalCss).toMatch(/\.app-content\s*\{[^}]*flex:\s*1[^}]*overflow-y:\s*auto/s);
