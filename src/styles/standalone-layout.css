@@ -21,6 +21,7 @@
 .standalone-header {
   display: grid;
   min-height: 60px;
+  flex-shrink: 0;
   grid-template-columns: var(--touch-target-min) minmax(0, 1fr) var(--touch-target-min);
   align-items: center;
   gap: var(--space-2);
